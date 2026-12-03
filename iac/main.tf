@@ -130,6 +130,11 @@ resource "aws_lambda_function" "icsifier" {
   }
 }
 
+resource "aws_lambda_invocation" "initial_invoke" {
+  function_name = aws_lambda_function.icsifier.function_name
+  input         = jsonencode({})
+}
+
 resource "aws_s3_bucket" "ics_bucket" {
   bucket_namespace = "account-regional"
   bucket_prefix    = "ics"
