@@ -1,0 +1,7 @@
+node_modules/
+lambda.zip
+build/
+*.tfvars
+.terraform/
+*.tfstate
+*.tfstate.*
