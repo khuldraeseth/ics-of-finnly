@@ -173,3 +173,7 @@ resource "aws_scheduler_schedule" "schedule" {
     maximum_window_in_minutes = 240
   }
 }
+
+output "ics_url" {
+  value = "https://${aws_s3_bucket.ics_bucket.bucket_regional_domain_name}/${var.object_name}"
+}
